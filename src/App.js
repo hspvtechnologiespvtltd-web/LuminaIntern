@@ -76,7 +76,6 @@ const seoData = {
 
 function SEO({ path }) {
 
-  // Renamed seo to pageSEO
   const pageSEO = seoData[path] || seoData["/"];
 
   return (
@@ -164,13 +163,14 @@ function SEO({ path }) {
 // ==========================================
 
 const slides = [
+
   {
     subtitle: "WE SPECIALISE IN",
     title: "Website Development Services",
     desc: "Transform your online presence with modern, responsive, and SEO-friendly websites designed to grow your business.",
     img: "/image/web.png",
     button: "VIEW SERVICES",
-    link: "#service",
+    link: "/#service",
   },
 
   {
@@ -179,7 +179,7 @@ const slides = [
     desc: "Empower your business with powerful, scalable, and customized software solutions designed to simplify operations and improve productivity.",
     img: "/image/software.png",
     button: "EXPLORE SOLUTIONS",
-    link: "#service",
+    link: "/#service",
   },
 
   {
@@ -188,7 +188,7 @@ const slides = [
     desc: "Turn your ideas into powerful mobile applications with seamless performance, intuitive design, and user-friendly experiences.",
     img: "/image/mobile.png",
     button: "EXPLORE APPS",
-    link: "#service",
+    link: "/#service",
   },
 
   {
@@ -208,6 +208,7 @@ const slides = [
     button: "GET A QUOTE",
     link: "/quote",
   },
+
 ];
 
 
@@ -225,7 +226,9 @@ function HomeContent() {
   useEffect(() => {
 
     const interval = setInterval(() => {
+
       setIndex((prev) => (prev + 1) % slides.length);
+
     }, 5000);
 
     return () => clearInterval(interval);
@@ -236,18 +239,24 @@ function HomeContent() {
   // SLIDER CONTROLS
 
   const nextSlide = () => {
+
     setIndex((prev) => (prev + 1) % slides.length);
+
   };
 
   const prevSlide = () => {
+
     setIndex((prev) => (prev - 1 + slides.length) % slides.length);
+
   };
 
 
   // CLOSE MOBILE MENU
 
   const closeMenu = () => {
+
     setMenuOpen(false);
+
   };
 
 
@@ -262,13 +271,13 @@ function HomeContent() {
 
       <div className="top-header" id="home">
 
-        <a href="#home" className="top-brand">
+        <Link to="/#home" className="top-brand">
 
           <FaMapMarkerAlt className="location-icon" />
 
           <span>LuminaIntern Pvt Ltd</span>
 
-        </a>
+        </Link>
 
         <div className="top-contact">
 
@@ -291,7 +300,7 @@ function HomeContent() {
 
         <div className="navbar-logo">
 
-          <a href="#home" onClick={closeMenu}>
+          <Link to="/#home" onClick={closeMenu}>
 
             <img
               src="/image/logol.png"
@@ -301,15 +310,15 @@ function HomeContent() {
               height="60"
             />
 
-          </a>
+          </Link>
 
-          <a
-            href="#home"
+          <Link
+            to="/#home"
             className="brand-name"
             onClick={closeMenu}
           >
             LuminaIntern
-          </a>
+          </Link>
 
         </div>
 
@@ -340,27 +349,27 @@ function HomeContent() {
         >
 
           <li>
-            <a href="#home" onClick={closeMenu}>
+            <Link to="/#home" onClick={closeMenu}>
               HOME
-            </a>
+            </Link>
           </li>
 
           <li>
-            <a href="#about" onClick={closeMenu}>
+            <Link to="/#about" onClick={closeMenu}>
               ABOUT US
-            </a>
+            </Link>
           </li>
 
           <li>
-            <a href="#service" onClick={closeMenu}>
+            <Link to="/#service" onClick={closeMenu}>
               SERVICES
-            </a>
+            </Link>
           </li>
 
           <li>
-            <a href="#project" onClick={closeMenu}>
+            <Link to="/#project" onClick={closeMenu}>
               PROJECTS
-            </a>
+            </Link>
           </li>
 
           <li>
@@ -370,9 +379,9 @@ function HomeContent() {
           </li>
 
           <li>
-            <a href="#contact" onClick={closeMenu}>
+            <Link to="/#contact" onClick={closeMenu}>
               CONTACT US
-            </a>
+            </Link>
           </li>
 
           <li className="mobile-quote">
@@ -388,7 +397,11 @@ function HomeContent() {
 
         {/* DESKTOP QUOTE BUTTON */}
 
-        <Link to="/quote" className="quote-button">
+        <Link
+          to="/quote"
+          className="quote-button"
+          onClick={closeMenu}
+        >
           Get a Quote Now
         </Link>
 
@@ -469,14 +482,14 @@ function HomeContent() {
 
                 {/* DYNAMIC BUTTON */}
 
-                {currentSlide.link.startsWith("#") ? (
+                {currentSlide.link.includes("#") ? (
 
-                  <a
-                    href={currentSlide.link}
+                  <Link
+                    to={currentSlide.link}
                     className="hero-button"
                   >
                     {currentSlide.button}
-                  </a>
+                  </Link>
 
                 ) : (
 
@@ -581,6 +594,7 @@ function HomeContent() {
     </div>
 
   );
+
 }
 
 
@@ -598,6 +612,55 @@ function RouteSEO() {
 
 
 // ==========================================
+// SCROLL TO SECTION
+// ==========================================
+
+function ScrollToSection() {
+
+  const location = useLocation();
+
+  useEffect(() => {
+
+    if (location.pathname === "/" && location.hash) {
+
+      const sectionId = location.hash.substring(1);
+
+      const timer = setTimeout(() => {
+
+        const section = document.getElementById(sectionId);
+
+        if (section) {
+
+          section.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+
+        }
+
+      }, 150);
+
+      return () => clearTimeout(timer);
+
+    }
+
+    if (!location.hash) {
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+
+    }
+
+  }, [location.pathname, location.hash]);
+
+  return null;
+
+}
+
+
+// ==========================================
 // MAIN APP
 // ==========================================
 
@@ -609,9 +672,9 @@ function App() {
 
       <BrowserRouter>
 
-        {/* SEO UPDATES AUTOMATICALLY ON ROUTE CHANGE */}
-
         <RouteSEO />
+
+        <ScrollToSection />
 
         <Routes>
 
