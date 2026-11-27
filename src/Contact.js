@@ -29,7 +29,7 @@ export default function Contact() {
           <div>
             <h3 className="font-semibold text-lg">Email:</h3>
             <p className="text-gray-600 text-sm">
-              info@luminaintern.com <br />
+              info@luminaintern.in <br />
             </p>
           </div>
         </div>
@@ -42,7 +42,7 @@ export default function Contact() {
           <div>
             <h3 className="font-semibold text-lg">Call:</h3>
             <p className="text-gray-600 text-sm">
-              +91 9304094715
+              +91 7070103462
             </p>
           </div>
         </div>

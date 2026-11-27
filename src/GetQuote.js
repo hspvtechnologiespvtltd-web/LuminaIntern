@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+
+import React, { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
+import "./GetQuote.css";
 
 export default function GetQuote() {
-
   const [quoteData, setQuoteData] = useState({
     name: "",
     email: "",
@@ -10,6 +12,10 @@ export default function GetQuote() {
     budget: "",
     message: "",
   });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const handleChange = (e) => {
     setQuoteData({
@@ -25,7 +31,6 @@ export default function GetQuote() {
 
     alert("Quote Request Submitted Successfully!");
 
-    // Reset Form
     setQuoteData({
       name: "",
       email: "",
@@ -36,94 +41,195 @@ export default function GetQuote() {
     });
   };
 
+  const pageTitle = "Get a Project Quote | LuminaIntern";
+  const pageDescription =
+    "Request a project quote from LuminaIntern. Tell us about your website development, app development, software development, SEO, or digital marketing requirements.";
+
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: pageTitle,
+    description: pageDescription,
+    url: "https://luminaintern.in/quote",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "LuminaIntern",
+      url: "https://luminaintern.in/",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "LuminaIntern",
+      url: "https://luminaintern.in/",
+    },
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 to-orange-100 flex items-center justify-center p-6">
+    <div className="quote-page">
+      <Helmet>
+        <title>{pageTitle}</title>
 
-      <div className="bg-white shadow-2xl rounded-3xl p-8 w-full max-w-2xl">
+        <meta
+          name="description"
+          content={pageDescription}
+        />
 
-        {/* Header */}
-        <div className="text-center mb-8">
+        <meta
+          name="robots"
+          content="noindex, follow"
+        />
 
+        <link
+          rel="canonical"
+          href="https://luminaintern.in/quote"
+        />
+
+        <meta
+          property="og:type"
+          content="website"
+        />
+
+        <meta
+          property="og:site_name"
+          content="LuminaIntern"
+        />
+
+        <meta
+          property="og:title"
+          content={pageTitle}
+        />
+
+        <meta
+          property="og:description"
+          content={pageDescription}
+        />
+
+        <meta
+          property="og:url"
+          content="https://luminaintern.in/quote"
+        />
+
+        <meta
+          property="og:image"
+          content="https://luminaintern.in/image/banner.jpg"
+        />
+
+        <meta
+          property="og:image:alt"
+          content="LuminaIntern project quotation request"
+        />
+
+        <meta
+          name="twitter:card"
+          content="summary_large_image"
+        />
+
+        <meta
+          name="twitter:title"
+          content={pageTitle}
+        />
+
+        <meta
+          name="twitter:description"
+          content={pageDescription}
+        />
+
+        <meta
+          name="twitter:image"
+          content="https://luminaintern.in/image/banner.jpg"
+        />
+
+        <script type="application/ld+json">
+          {JSON.stringify(schemaData)}
+        </script>
+      </Helmet>
+
+      <div className="quote-container">
+        {/* HEADER */}
+        <div className="quote-header">
           <img
             src="/image/banner.jpg"
-            alt="Quote Banner"
-            className="w-full h-52 object-cover rounded-2xl mb-6"
+            alt="LuminaIntern project quote and IT services banner"
+            className="quote-banner"
+            loading="eager"
           />
 
-          <h1 className="text-4xl font-bold text-red-500">
-            Get A Quote
-          </h1>
+          <h1>Get A Quote</h1>
 
-          <p className="text-gray-500 mt-3 text-lg">
+          <p>
             Tell us about your project requirements
+            and get in touch with the LuminaIntern team.
           </p>
-
         </div>
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-6">
-
-          {/* Full Name */}
-          <div>
-            <label className="block mb-2 font-semibold text-gray-700">
+        {/* FORM */}
+        <form
+          onSubmit={handleSubmit}
+          className="quote-form"
+        >
+          {/* FULL NAME */}
+          <div className="quote-field">
+            <label htmlFor="quote-name">
               Full Name
             </label>
 
             <input
+              id="quote-name"
               type="text"
               name="name"
               placeholder="Enter your full name"
               value={quoteData.name}
               onChange={handleChange}
+              autoComplete="name"
               required
-              className="w-full border border-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-red-400"
             />
           </div>
 
-          {/* Email */}
-          <div>
-            <label className="block mb-2 font-semibold text-gray-700">
+          {/* EMAIL */}
+          <div className="quote-field">
+            <label htmlFor="quote-email">
               Email Address
             </label>
 
             <input
+              id="quote-email"
               type="email"
               name="email"
               placeholder="Enter your email"
               value={quoteData.email}
               onChange={handleChange}
+              autoComplete="email"
               required
-              className="w-full border border-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-red-400"
             />
           </div>
 
-          {/* Phone */}
-          <div>
-            <label className="block mb-2 font-semibold text-gray-700">
+          {/* PHONE */}
+          <div className="quote-field">
+            <label htmlFor="quote-phone">
               Phone Number
             </label>
 
             <input
+              id="quote-phone"
               type="tel"
               name="phone"
               placeholder="Enter phone number"
               value={quoteData.phone}
               onChange={handleChange}
-              className="w-full border border-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-red-400"
+              autoComplete="tel"
             />
           </div>
 
-          {/* Service */}
-          <div>
-            <label className="block mb-2 font-semibold text-gray-700">
+          {/* SERVICE */}
+          <div className="quote-field">
+            <label htmlFor="quote-service">
               Select Service
             </label>
 
             <select
+              id="quote-service"
               name="service"
               value={quoteData.service}
               onChange={handleChange}
-              className="w-full border border-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-red-400"
             >
               <option value="">Choose Service</option>
               <option>Website Development</option>
@@ -135,17 +241,17 @@ export default function GetQuote() {
             </select>
           </div>
 
-          {/* Budget */}
-          <div>
-            <label className="block mb-2 font-semibold text-gray-700">
+          {/* BUDGET */}
+          <div className="quote-field">
+            <label htmlFor="quote-budget">
               Project Budget
             </label>
 
             <select
+              id="quote-budget"
               name="budget"
               value={quoteData.budget}
               onChange={handleChange}
-              className="w-full border border-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-red-400"
             >
               <option value="">Select Budget</option>
               <option>₹5,000 - ₹10,000</option>
@@ -156,34 +262,31 @@ export default function GetQuote() {
             </select>
           </div>
 
-          {/* Message */}
-          <div>
-            <label className="block mb-2 font-semibold text-gray-700">
+          {/* PROJECT DETAILS */}
+          <div className="quote-field">
+            <label htmlFor="quote-message">
               Project Details
             </label>
 
             <textarea
+              id="quote-message"
               rows="5"
               name="message"
               placeholder="Describe your project..."
               value={quoteData.message}
               onChange={handleChange}
-              className="w-full border border-gray-300 p-4 rounded-xl outline-none focus:ring-2 focus:ring-red-400"
-            ></textarea>
+            />
           </div>
 
-          {/* Submit Button */}
+          {/* SUBMIT BUTTON */}
           <button
             type="submit"
-            className="w-full bg-red-500 hover:bg-red-600 text-white py-4 rounded-xl font-bold text-lg transition duration-300 shadow-lg"
+            className="quote-submit"
           >
             Submit Quote Request
           </button>
-
         </form>
-
       </div>
-
     </div>
   );
 }

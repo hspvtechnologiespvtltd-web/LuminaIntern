@@ -1,6 +1,6 @@
 import {
   FaWhatsapp,
-  FaFacebookF,
+  FaTelegramPlane,
   FaInstagram,
   FaLinkedinIn,
   FaArrowUp,
@@ -39,11 +39,10 @@ export default function Footer() {
           </div>
 
           <p className="mt-4 text-sm">
-            <span className="font-semibold">Phone:</span> +91 9304094715
+            <span className="font-semibold">Phone:</span> +91 7070103462
           </p>
           <p className="text-sm">
-            <span className="font-semibold">Email:</span>{" "}
-            official@luminaitsol.com
+            <span className="font-semibold">Email:</span> inf@luminaintern.in
           </p>
         </div>
 
@@ -109,7 +108,10 @@ export default function Footer() {
             Join internship program and get certified by CodeClause.
           </p>
 
-          <button className="border border-blue-400 px-4 py-2 text-blue-400 hover:bg-blue-400 hover:text-black transition">
+          <button
+            className="border border-blue-400 px-4 py-2 text-blue-400 hover:bg-blue-400 hover:text-black transition"
+            onClick={() => window.open("https://t.me/luminaintern", "_blank")}
+          >
             Join Program
           </button>
 
@@ -128,20 +130,37 @@ export default function Footer() {
           </span>
           . All Rights Reserved
           <br />
-          
         </p>
 
         {/* Social Icons */}
         <div className="flex gap-4">
-          <div className="bg-gray-800 p-3 rounded hover:bg-blue-400 hover:text-black cursor-pointer">
+          <a
+            href="https://wa.me/917070103462"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-gray-800 p-3 rounded hover:bg-blue-400 hover:text-black cursor-pointer"
+            aria-label="Chat with us on WhatsApp"
+          >
             <FaWhatsapp />
-          </div>
-          <div className="bg-gray-800 p-3 rounded hover:bg-blue-400 hover:text-black cursor-pointer">
-            <FaFacebookF />
-          </div>
-          <div className="bg-gray-800 p-3 rounded hover:bg-blue-400 hover:text-black cursor-pointer">
+          </a>
+          <a
+            href="https://t.me/luminaintern"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-gray-800 p-3 rounded hover:bg-blue-400 hover:text-black cursor-pointer"
+            aria-label="Join LuminaIntern on Telegram"
+          >
+            <FaTelegramPlane />
+          </a>
+          <a
+            href="https://www.instagram.com/lumina.intern_99?evlk=MW1mbTZhdmZ6cjZrMA%3D%3D"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-gray-800 p-3 rounded hover:bg-blue-400 hover:text-black cursor-pointer"
+            aria-label="Visit our Instagram"
+          >
             <FaInstagram />
-          </div>
+          </a>
           <div className="bg-gray-800 p-3 rounded hover:bg-blue-400 hover:text-black cursor-pointer">
             <FaLinkedinIn />
           </div>

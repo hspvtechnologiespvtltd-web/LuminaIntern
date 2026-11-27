@@ -1,0 +1,303 @@
+
+/* =====================================
+   GET QUOTE PAGE
+===================================== */
+
+.quote-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 145px 20px 50px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(
+    135deg,
+    #9457ea,
+    #e8a1e0
+  );
+  overflow-x: hidden;
+}
+
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.quote-container {
+  width: 100%;
+  max-width: 750px;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.quote-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.quote-banner {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 17px;
+  margin-bottom: 28px;
+}
+
+.quote-header h1 {
+  color: blue;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.quote-header p {
+  color: #6b7280;
+  font-size: 17px;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+
+/* =====================================
+   FORM
+===================================== */
+
+.quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+
+/* =====================================
+   FORM FIELDS
+===================================== */
+
+.quote-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.quote-field label {
+  display: block;
+  margin-bottom: 9px;
+  color: #374151;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.quote-field input,
+.quote-field select,
+.quote-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  outline: none;
+  background: #ffffff;
+  color: #374151;
+  font-family: inherit;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.quote-field input {
+  height: 54px;
+}
+
+.quote-field select {
+  height: 54px;
+  cursor: pointer;
+}
+
+.quote-field textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.quote-field input::placeholder,
+.quote-field textarea::placeholder {
+  color: #9ca3af;
+}
+
+
+/* INPUT FOCUS */
+
+.quote-field input:focus,
+.quote-field select:focus,
+.quote-field textarea:focus {
+  border-color: blue;
+  box-shadow: 0 0 0 3px blueviolet;
+}
+
+
+/* =====================================
+   SUBMIT BUTTON
+===================================== */
+
+.quote-submit {
+  width: 100%;
+  min-height: 56px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 12px;
+  background: blue;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 15px bl;
+  transition: all 0.3s ease;
+}
+
+.quote-submit:hover {
+  background: blue;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 20px rgba(239, 68, 68, 0.25);
+}
+
+.quote-submit:active {
+  transform: scale(0.98);
+}
+
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media screen and (max-width: 900px) {
+
+  .quote-page {
+    padding: 135px 25px 40px;
+  }
+
+  .quote-container {
+    max-width: 680px;
+    padding: 30px;
+  }
+
+  .quote-banner {
+    height: 200px;
+  }
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+  .quote-page {
+    padding: 120px 13px 30px;
+  }
+
+  .quote-container {
+    padding: 22px 17px;
+    border-radius: 17px;
+  }
+
+  .quote-header {
+    margin-bottom: 27px;
+  }
+
+  .quote-banner {
+    height: 165px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+  }
+
+  .quote-header h1 {
+    font-size: 30px;
+  }
+
+  .quote-header p {
+    font-size: 14px;
+  }
+
+  .quote-form {
+    gap: 19px;
+  }
+
+  .quote-field label {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .quote-field input,
+  .quote-field select,
+  .quote-field textarea {
+    padding: 13px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+
+  .quote-field input,
+  .quote-field select {
+    height: 49px;
+  }
+
+  .quote-field textarea {
+    min-height: 115px;
+  }
+
+  .quote-submit {
+    min-height: 52px;
+    font-size: 15px;
+    padding: 13px;
+  }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media screen and (max-width: 360px) {
+
+  .quote-page {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .quote-container {
+    padding: 19px 13px;
+  }
+
+  .quote-banner {
+    height: 140px;
+  }
+
+  .quote-header h1 {
+    font-size: 26px;
+  }
+
+  .quote-header p {
+    font-size: 13px;
+  }
+
+  .quote-field input,
+  .quote-field select,
+  .quote-field textarea {
+    font-size: 13px;
+  }
+
+  .quote-submit {
+    font-size: 14px;
+  }
+
+}

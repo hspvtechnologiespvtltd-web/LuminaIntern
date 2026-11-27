@@ -1,0 +1,351 @@
+
+/* =================================
+   INTERNSHIP PAGE
+================================= */
+
+.internship-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f3f4f6;
+  padding: 145px 20px 50px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: hidden;
+}
+
+.internship-container {
+  width: 100%;
+  max-width: 1150px;
+  background: #ffffff;
+  padding: 45px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.09);
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.internship-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.internship-started {
+  display: inline-block;
+  color: #3b82f6;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.internship-header h1 {
+  color: #3b82f6;
+  font-size: clamp(28px, 4vw, 43px);
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.internship-header h2 {
+  color: #222222;
+  font-size: clamp(21px, 3vw, 28px);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.internship-header p {
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+
+/* =================================
+   INTERNSHIP GRID
+================================= */
+
+.internship-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 25px;
+}
+
+
+/* =================================
+   INTERNSHIP CARD
+================================= */
+
+.internship-card {
+  position: relative;
+  min-width: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 17px;
+  padding: 32px 24px;
+  text-align: center;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.internship-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.10);
+}
+
+.popular-card {
+  border: 2px solid #3b82f6;
+}
+
+
+/* POPULAR BADGE */
+
+.popular-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #3b82f6;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+
+
+/* DURATION */
+
+.duration-number {
+  color: #3b82f6;
+  font-size: 43px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.duration-label {
+  color: #6b7280;
+  font-size: 15px;
+  margin-top: 5px;
+  margin-bottom: 25px;
+}
+
+
+/* =================================
+   APPLY BUTTON
+================================= */
+
+.apply-button {
+  width: 100%;
+  padding: 13px 15px;
+  border: none;
+  border-radius: 9px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.apply-button:hover {
+  background: #1f2937;
+  transform: translateY(-2px);
+}
+
+.popular-button {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+.popular-button:hover {
+  background: #2563eb;
+}
+
+
+/* =================================
+   SPECIAL CARD
+================================= */
+
+.special-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.special-title {
+  color: #3b82f6;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.special-duration {
+  color: #6b7280;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+
+/* =================================
+   FOOTER BUTTONS
+================================= */
+
+.internship-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 50px;
+}
+
+.whatsapp-group-button,
+.whatsapp-chat-button {
+  padding: 14px 25px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.whatsapp-group-button {
+  border: 1px solid #3b82f6;
+  background: #3b82f6;
+  color: white;
+}
+
+.whatsapp-group-button:hover {
+  background: #2563eb;
+}
+
+.whatsapp-chat-button {
+  border: 1px solid #3b82f6;
+  background: white;
+  color: #3b82f6;
+}
+
+.whatsapp-chat-button:hover {
+  background: #3b82f6;
+  color: white;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media screen and (max-width: 900px) {
+
+  .internship-container {
+    padding: 35px 25px;
+  }
+
+  .internship-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 20px;
+  }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media screen and (max-width: 600px) {
+
+  .internship-page {
+    padding: 125px 13px 30px;
+  }
+
+  .internship-container {
+    padding: 30px 17px;
+    border-radius: 15px;
+  }
+
+  .internship-header {
+    margin-bottom: 40px;
+  }
+
+  .internship-header h1 {
+    font-size: 29px;
+  }
+
+  .internship-header h2 {
+    font-size: 21px;
+  }
+
+  .internship-header p {
+    font-size: 14px;
+  }
+
+  .internship-started {
+    font-size: 14px;
+  }
+
+  .internship-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .internship-card {
+    padding: 30px 22px;
+  }
+
+  .duration-number {
+    font-size: 38px;
+  }
+
+  .special-title {
+    font-size: 20px;
+  }
+
+  .internship-footer {
+    flex-direction: column;
+    margin-top: 35px;
+    gap: 13px;
+  }
+
+  .whatsapp-group-button,
+  .whatsapp-chat-button {
+    width: 100%;
+    padding: 14px 12px;
+    font-size: 14px;
+  }
+
+}
+
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media screen and (max-width: 360px) {
+
+  .internship-page {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .internship-container {
+    padding: 25px 13px;
+  }
+
+  .internship-header h1 {
+    font-size: 25px;
+  }
+
+  .internship-header h2 {
+    font-size: 19px;
+  }
+
+  .internship-card {
+    padding: 27px 16px;
+  }
+
+}

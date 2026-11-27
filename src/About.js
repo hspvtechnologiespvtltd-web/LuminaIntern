@@ -52,7 +52,7 @@ export default function About() {
 
           <h1 className="text-3xl md:text-4xl font-extrabold text-gray-800 leading-tight mb-4">
             <span className="text-blue-600">
-              Lumina IT Solutions <br />
+              LuminaIntern <br />
               Private Limited
             </span>
           </h1>

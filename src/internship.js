@@ -1,6 +1,10 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
+import "./Internship.css";
+
+// Internship Duration Data
 const durations = [
   { weeks: 2 },
   { weeks: 4 },
@@ -12,32 +16,23 @@ const durations = [
   { weeks: 24 },
 ];
 
+// Internship Duration Card
 const Card = ({ weeks, popular }) => {
   const navigate = useNavigate();
 
   return (
-    <div
-      className={`relative border rounded-2xl p-6 text-center shadow-sm transition 
-      ${popular ? "border-blue-500" : "border-gray-200"}`}
-    >
-      {popular && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-500 text-white text-xs px-3 py-1 rounded-full">
-          MOST POPULAR
-        </span>
-      )}
+    <div className={`internship-card ${popular ? "popular-card" : ""}`}>
+      {popular && <span className="popular-badge">MOST POPULAR</span>}
 
-      <h2 className="text-3xl font-bold text-blue-500">{weeks}</h2>
+      <h3 className="duration-number">{weeks}</h3>
 
-      <p className="text-gray-500 mb-4">Weeks</p>
+      <p className="duration-label">Weeks</p>
 
       <button
+        type="button"
         onClick={() => navigate("/form")}
-        className={`w-full py-2 rounded-lg font-medium transition 
-        ${
-          popular
-            ? "bg-blue-500 text-white hover:bg-blue-600"
-            : "bg-gray-900 text-white hover:bg-gray-800"
-        }`}
+        className={`apply-button ${popular ? "popular-button" : ""}`}
+        aria-label={`Apply for ${weeks} weeks internship`}
       >
         Apply Now →
       </button>
@@ -45,73 +40,165 @@ const Card = ({ weeks, popular }) => {
   );
 };
 
+// MAIN INTERNSHIP PAGE
 export default function InternshipPage() {
   const navigate = useNavigate();
 
+  // Scroll to top when page loads
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6 flex justify-center">
-      <div className="bg-white rounded-2xl shadow-lg p-10 w-full max-w-6xl">
-        {/* Header */}
-        <div className="text-center mb-10">
-          <span className="text-blue-500 font-medium">🚀 Get Started</span>
+    <div className="internship-page">
+      {/* SEO SETTINGS */}
+      <Helmet>
+        <title>Summer Internship Programs | 2 to 24 Weeks | LuminaIntern</title>
 
-          <h1 className="text-4xl font-bold text-blue-500 mt-2">
-            SUMMER INTERNSHIP
-          </h1>
+        <meta
+          name="description"
+          content="Apply for summer internship programs at LuminaIntern. Choose flexible internship durations from 2 to 24 weeks, gain practical experience and develop professional skills."
+        />
 
-          <h2 className="text-2xl font-semibold mt-2">Choose Your Duration</h2>
+        <meta
+          name="keywords"
+          content="summer internship, internship programs, internships for students, internships for freshers, online internship, internship duration, 2 weeks internship, 4 weeks internship, 6 weeks internship, 8 weeks internship, LuminaIntern"
+        />
 
-          <p className="text-gray-500 mt-2">
-            Select the internship duration that fits your goals.
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+
+        <link rel="canonical" href="https://luminaintern.in/internship" />
+
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+
+        <meta property="og:site_name" content="LuminaIntern" />
+
+        <meta
+          property="og:title"
+          content="Summer Internship Programs | LuminaIntern"
+        />
+
+        <meta
+          property="og:description"
+          content="Choose your internship duration and start your professional journey with LuminaIntern."
+        />
+
+        <meta property="og:url" content="https://luminaintern.in/internship" />
+
+        <meta
+          property="og:image"
+          content="https://luminaintern.in/image/logol.png"
+        />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <meta
+          name="twitter:title"
+          content="Summer Internship Programs | LuminaIntern"
+        />
+
+        <meta
+          name="twitter:description"
+          content="Explore internship programs and choose your preferred duration with LuminaIntern."
+        />
+
+        <meta
+          name="twitter:image"
+          content="https://luminaintern.in/image/logol.png"
+        />
+
+        {/* Internship Structured Data */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Summer Internship Programs",
+            description:
+              "Explore summer internship programs with flexible durations from 2 to 24 weeks at LuminaIntern.",
+            url: "https://luminaintern.in/internship",
+            isPartOf: {
+              "@type": "WebSite",
+              name: "LuminaIntern",
+              url: "https://luminaintern.in/",
+            },
+            publisher: {
+              "@type": "Organization",
+              name: "LuminaIntern Pvt. Ltd.",
+              url: "https://luminaintern.in/",
+            },
+          })}
+        </script>
+      </Helmet>
+
+      <div className="internship-container">
+        {/* HEADER */}
+        <header className="internship-header">
+          <span className="internship-started">🚀 Get Started</span>
+
+          <h1>SUMMER INTERNSHIP</h1>
+
+          <h2>Choose Your Duration</h2>
+
+          <p>
+            Select the internship duration that fits your goals and start
+            building practical skills through real-world learning experiences.
           </p>
-        </div>
+        </header>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          {durations.map((item, index) => (
-            <Card key={index} {...item} />
+        {/* DURATION CARDS */}
+        <section
+          className="internship-grid"
+          aria-label="Available internship durations"
+        >
+          {durations.map((item) => (
+            <Card key={item.weeks} {...item} />
           ))}
 
-          {/* Special Card */}
-          <div className="border rounded-2xl p-6 text-center">
-            <h2 className="text-xl font-bold text-blue-500">
-              Summer Internship
-            </h2>
+          {/* SPECIAL CARD */}
+          <div className="internship-card special-card">
+            <h3 className="special-title">Summer Internship</h3>
 
-            <p className="text-gray-500 mb-4">(May - Aug)</p>
+            <p className="special-duration">(May - Aug)</p>
 
             <button
+              type="button"
               onClick={() => navigate("/form")}
-              className="bg-blue-500 text-white w-full py-2 rounded-lg hover:bg-blue-600 transition"
+              className="apply-button popular-button"
+              aria-label="Apply for summer internship"
             >
               Apply Now →
             </button>
           </div>
-        </div>
+        </section>
 
-        {/* Footer Buttons */}
-        <div className="flex flex-col sm:flex-row justify-center gap-4 mt-10">
+        {/* FOOTER BUTTONS */}
+        <div className="internship-footer">
           <button
+            type="button"
             onClick={() =>
               window.open(
-                "https://chat.whatsapp.com/L6vFcQpGLYG4VHXZAVP54c?mode=gi_t",
+                "https://t.me/luminaintern",
                 "_blank",
+                "noopener,noreferrer",
               )
             }
-            className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg"
+            className="whatsapp-group-button"
           >
-            Join Internship Group
+            Join Telegram Group
           </button>
 
           <button
+            type="button"
             onClick={() =>
-              window.open("https://wa.me/message/6M5P3R65AQZ4H1", "_blank")
+              window.open(
+                "https://wa.me/917070103462",
+                "_blank",
+                "noopener,noreferrer",
+              )
             }
-            className="border border-blue-500 text-blue-500 px-6 py-2 rounded-lg hover:bg-blue-500 hover:text-white transition"
+            className="whatsapp-chat-button"
           >
             Chat on WhatsApp
           </button>

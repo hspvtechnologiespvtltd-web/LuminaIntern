@@ -6,12 +6,15 @@ import {
   Routes,
   Route,
   Link,
+  useLocation,
 } from "react-router-dom";
 
 import {
   motion,
   AnimatePresence,
 } from "framer-motion";
+
+import { Helmet, HelmetProvider } from "react-helmet-async";
 
 import { FaMapMarkerAlt } from "react-icons/fa";
 
@@ -25,55 +28,171 @@ import Projects from "./Projects";
 import Contact from "./Contact";
 import Footer from "./Footer";
 
+import "./App.css";
 
+
+// Website SEO Configuration
+const seoData = {
+  "/": {
+    title:
+      "LuminaIntern | Internship Opportunities, Career Growth & IT Solutions",
+    description:
+      "LuminaIntern Pvt. Ltd. helps students and freshers build successful careers through practical internship opportunities, real-world projects, skill development and professional IT solutions.",
+    canonical: "https://luminaintern.in/",
+  },
+
+  "/internship": {
+    title:
+      "Internship Opportunities for Students & Freshers | LuminaIntern",
+    description:
+      "Explore internship opportunities at LuminaIntern. Gain practical experience, work on real-world projects and develop professional skills for your career.",
+    canonical: "https://luminaintern.in/internship",
+  },
+
+  "/form": {
+    title:
+      "Internship Application Form | LuminaIntern",
+    description:
+      "Submit your internship application to LuminaIntern and take the next step towards practical learning and professional career development.",
+    canonical: "https://luminaintern.in/form",
+  },
+
+  "/quote": {
+    title:
+      "Get a Project Quote | Web & Software Development | LuminaIntern",
+    description:
+      "Contact LuminaIntern for website development, custom software, mobile app development and IT solutions. Request a project quote today.",
+    canonical: "https://luminaintern.in/quote",
+  },
+};
+
+
+// SEO Component
+function SEO({ path }) {
+  const seo = seoData[path] || seoData["/"];
+
+  return (
+    <Helmet>
+      <title>{seo.title}</title>
+
+      <meta
+        name="description"
+        content={seo.description}
+      />
+
+      <link
+        rel="canonical"
+        href={seo.canonical}
+      />
+
+      <meta
+        name="robots"
+        content="index, follow, max-image-preview:large"
+      />
+
+      <meta
+        property="og:type"
+        content="website"
+      />
+
+      <meta
+        property="og:site_name"
+        content="LuminaIntern"
+      />
+
+      <meta
+        property="og:title"
+        content={seo.title}
+      />
+
+      <meta
+        property="og:description"
+        content={seo.description}
+      />
+
+      <meta
+        property="og:url"
+        content={seo.canonical}
+      />
+
+      <meta
+        property="og:image"
+        content="https://luminaintern.in/image/logol.png"
+      />
+
+      <meta
+        name="twitter:card"
+        content="summary_large_image"
+      />
+
+      <meta
+        name="twitter:title"
+        content={seo.title}
+      />
+
+      <meta
+        name="twitter:description"
+        content={seo.description}
+      />
+
+      <meta
+        name="twitter:image"
+        content="https://luminaintern.in/image/logol.png"
+      />
+    </Helmet>
+  );
+}
+
+
+// Hero Slider Data
+const slides = [
+  {
+    subtitle: "WE SPECIALISE IN",
+    title: "Website Development Services",
+    desc: "Transform your online presence with modern, responsive, and SEO-friendly websites designed to grow your business.",
+    img: "/image/web.png",
+    button: "VIEW SERVICES",
+    link: "#service",
+  },
+  {
+    subtitle: "WE BUILD SMART SOLUTIONS",
+    title: "Custom Software Development",
+    desc: "Empower your business with powerful, scalable, and customized software solutions designed to simplify operations and improve productivity.",
+    img: "/image/software.png",
+    button: "EXPLORE SOLUTIONS",
+    link: "#service",
+  },
+  {
+    subtitle: "INNOVATION AT YOUR FINGERTIPS",
+    title: "Mobile App Development",
+    desc: "Turn your ideas into powerful mobile applications with seamless performance, intuitive design, and user-friendly experiences.",
+    img: "/image/mobile.png",
+    button: "EXPLORE APPS",
+    link: "#service",
+  },
+  {
+    subtitle: "LEARN. BUILD. SUCCEED.",
+    title: "Launch Your Career With Us",
+    desc: "Gain practical industry experience, work on real-world projects, and develop the technical skills needed to build a successful career.",
+    img: "/image/internship.png",
+    button: "APPLY FOR INTERNSHIP",
+    link: "/internship",
+  },
+  {
+    subtitle: "YOUR TECHNOLOGY PARTNER",
+    title: "Complete IT Solutions for Businesses",
+    desc: "From innovative digital solutions to technology consulting, we help businesses transform ideas into impactful results.",
+    img: "/image/it-solutions.png",
+    button: "GET A QUOTE",
+    link: "/quote",
+  },
+];
+
+
+// HOME PAGE
 function HomeContent() {
-
-  // Hero Slider Data
-  const slides = [
-    {
-      subtitle: "WE SPECIALISE IN",
-      title: "Website Development Services",
-      desc: "Transform your online presence with modern, responsive, and SEO-friendly websites designed to grow your business.",
-      img: "/image/web.png",
-      button: "VIEW SERVICES",
-      link: "#service",
-    },
-    {
-      subtitle: "WE BUILD SMART SOLUTIONS",
-      title: "Custom Software Development",
-      desc: "Empower your business with powerful, scalable, and customized software solutions designed to simplify operations and improve productivity.",
-      img: "/image/software.png",
-      button: "EXPLORE SOLUTIONS",
-      link: "#service",
-    },
-    {
-      subtitle: "INNOVATION AT YOUR FINGERTIPS",
-      title: "Mobile App Development",
-      desc: "Turn your ideas into powerful mobile applications with seamless performance, intuitive design, and user-friendly experiences.",
-      img: "/image/mobile.png",
-      button: "EXPLORE APPS",
-      link: "#service",
-    },
-    {
-      subtitle: "LEARN. BUILD. SUCCEED.",
-      title: "Launch Your Career With Us",
-      desc: "Gain practical industry experience, work on real-world projects, and develop the technical skills needed to build a successful career.",
-      img: "/image/internship.png",
-      button: "APPLY FOR INTERNSHIP",
-      link: "/internship",
-    },
-    {
-      subtitle: "YOUR TECHNOLOGY PARTNER",
-      title: "Complete IT Solutions for Businesses",
-      desc: "From innovative digital solutions to technology consulting, we help businesses transform ideas into impactful results.",
-      img: "/image/it-solutions.png",
-      button: "GET A QUOTE",
-      link: "/quote",
-    },
-  ];
-
-  // Slider State
   const [index, setIndex] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Automatic Slider
   useEffect(() => {
@@ -82,117 +201,161 @@ function HomeContent() {
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [slides.length]);
+  }, []);
 
-  // Next Slide
+  // Slider Controls
   const nextSlide = () => {
     setIndex((prev) => (prev + 1) % slides.length);
   };
 
-  // Previous Slide
   const prevSlide = () => {
     setIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
   };
 
   const currentSlide = slides[index];
 
   return (
-    <div>
+    <div className="website">
 
-      {/* Top Header */}
-      <div
-        id="home"
-        className="fixed top-0 left-0 w-full z-50 bg-black text-white text-sm flex justify-between items-center px-10 py-2"
-      >
+      <SEO path="/" />
 
-        <a href="#home">
-          <div className="flex items-center gap-2 text-blue-300">
-            <FaMapMarkerAlt className="text-lg animate-bounce text-blue-400" />
-            <span>LuminaIntern Pvt Ltd</span>
-          </div>
+      {/* TOP HEADER */}
+      <div className="top-header" id="home">
+
+        <a href="#home" className="top-brand">
+          <FaMapMarkerAlt className="location-icon" />
+          <span>LuminaIntern Pvt Ltd</span>
         </a>
 
-        <div className="flex gap-6">
+        <div className="top-contact">
+
           <span>🕒 Mon - Sat : 10 AM - 6 PM</span>
-          <span>📞 +91-9304094715</span>
+
+          <a href="tel:+917070103462">
+            📞 +91-7070103462
+          </a>
+
         </div>
 
       </div>
 
 
-      {/* Navbar */}
-      <nav className="fixed top-[28px] left-0 w-full bg-blue-300 text-white flex items-center justify-between px-10 py-4 shadow-md z-50">
+      {/* NAVBAR */}
+      <nav className="main-navbar">
 
-        {/* Logo */}
-        <div className="flex items-center gap-3">
+        {/* LOGO */}
+        <div className="navbar-logo">
 
-          <a href="#home">
+          <a href="#home" onClick={closeMenu}>
             <img
               src="/image/logol.png"
-              alt="LuminaIntern Logo"
-              className="w-14 h-14 rounded-full object-cover border-2 border-red-500"
+              alt="LuminaIntern Pvt. Ltd. Official Logo"
+              className="brand-logo"
+              width="150"
+              height="60"
             />
           </a>
 
-          <h1 className="text-2xl font-extrabold bg-gradient-to-r from-blue-900 via-white to-red-500 bg-clip-text text-transparent">
+          <a
+            href="#home"
+            className="brand-name"
+            onClick={closeMenu}
+          >
             LuminaIntern
-          </h1>
+          </a>
 
         </div>
 
 
-        {/* Navigation Links */}
-        <ul className="hidden md:flex gap-5 font-semibold">
+        {/* MOBILE MENU BUTTON */}
+        <button
+          className={`menu-toggle ${menuOpen ? "active" : ""}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+
+        {/* NAVIGATION LINKS */}
+        <ul
+          id="main-navigation"
+          className={`nav-links ${menuOpen ? "show-menu" : ""}`}
+        >
 
           <li>
-            <a href="#home">HOME</a>
+            <a href="#home" onClick={closeMenu}>
+              HOME
+            </a>
           </li>
 
           <li>
-            <a href="#about">ABOUT US</a>
+            <a href="#about" onClick={closeMenu}>
+              ABOUT US
+            </a>
           </li>
 
           <li>
-            <a href="#service">SERVICES</a>
+            <a href="#service" onClick={closeMenu}>
+              SERVICES
+            </a>
           </li>
 
           <li>
-            <a href="#project">PROJECTS</a>
+            <a href="#project" onClick={closeMenu}>
+              PROJECTS
+            </a>
           </li>
 
           <li>
-            <Link to="/internship">
+            <Link to="/internship" onClick={closeMenu}>
               APPLY FOR INTERNSHIP
             </Link>
           </li>
 
           <li>
-            <a href="#contact">CONTACT US</a>
+            <a href="#contact" onClick={closeMenu}>
+              CONTACT US
+            </a>
+          </li>
+
+          <li className="mobile-quote">
+            <Link to="/quote" onClick={closeMenu}>
+              Get a Quote Now
+            </Link>
           </li>
 
         </ul>
 
 
-        {/* Quote Button */}
-        <Link
-          to="/quote"
-          className="bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 font-semibold rounded-md shadow-md transition duration-300 hidden md:inline-block"
-        >
+        {/* DESKTOP QUOTE BUTTON */}
+        <Link to="/quote" className="quote-button">
           Get a Quote Now
         </Link>
 
       </nav>
 
 
-      {/* Hero Slider Section */}
-      <div className="relative h-[110vh] min-h-[650px] overflow-hidden text-purple-200">
+      {/* HERO SLIDER */}
+      <section
+        className="hero-section"
+        aria-label="LuminaIntern services and opportunities"
+      >
 
-        {/* Background Image Animation */}
+        {/* BACKGROUND IMAGE */}
         <AnimatePresence mode="wait">
 
           <motion.div
             key={currentSlide.img}
-            className="absolute inset-0 bg-cover bg-center"
+            className="hero-background"
             style={{
               backgroundImage: `url('${currentSlide.img}')`,
             }}
@@ -205,46 +368,50 @@ function HomeContent() {
         </AnimatePresence>
 
 
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/40"></div>
+        {/* DARK OVERLAY */}
+        <div className="hero-overlay"></div>
 
 
-        {/* Hero Content */}
-        <div className="relative z-10 flex items-center h-full px-10 md:px-20">
+        {/* HERO CONTENT */}
+        <div className="hero-content">
 
-          <div className="max-w-xl">
+          <div className="hero-text">
 
             <AnimatePresence mode="wait">
 
               <motion.div
                 key={index}
-                initial={{ x: -80, opacity: 0 }}
+                initial={{ x: -60, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                exit={{ x: 80, opacity: 0 }}
+                exit={{ x: 60, opacity: 0 }}
                 transition={{ duration: 0.7 }}
               >
 
-                <p className="text-blue-300 mb-4 text-lg font-semibold">
+                <p className="hero-subtitle">
                   <u>{currentSlide.subtitle}</u>
                 </p>
 
+                {index === 0 ? (
+                  <h1 className="hero-title">
+                    {currentSlide.title}
+                  </h1>
+                ) : (
+                  <h2 className="hero-title">
+                    {currentSlide.title}
+                  </h2>
+                )}
 
-                <h1 className="text-4xl md:text-6xl font-bold mb-6 text-purple-200">
-                  {currentSlide.title}
-                </h1>
-
-
-                <p className="text-b;ue-100 text-lg mb-8 leading-relaxed">
+                <p className="hero-description">
                   {currentSlide.desc}
                 </p>
 
 
-                {/* Dynamic Button */}
+                {/* DYNAMIC BUTTON */}
                 {currentSlide.link.startsWith("#") ? (
 
                   <a
                     href={currentSlide.link}
-                    className="inline-block bg-blue-600 hover:bg-teal-700 text-white px-8 py-4 transition duration-300 rounded-full font-semibold shadow-lg"
+                    className="hero-button"
                   >
                     {currentSlide.button}
                   </a>
@@ -253,7 +420,7 @@ function HomeContent() {
 
                   <Link
                     to={currentSlide.link}
-                    className="inline-block bg-blue-600 hover:bg-teal-700 text-white px-8 py-4 transition duration-300 rounded-full font-semibold shadow-lg"
+                    className="hero-button"
                   >
                     {currentSlide.button}
                   </Link>
@@ -269,28 +436,28 @@ function HomeContent() {
         </div>
 
 
-        {/* Previous Button */}
+        {/* PREVIOUS BUTTON */}
         <button
           onClick={prevSlide}
+          className="slider-arrow slider-prev"
           aria-label="Previous slide"
-          className="absolute left-5 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-blue-600 text-white w-12 h-12 rounded-full text-2xl transition"
         >
           &#10094;
         </button>
 
 
-        {/* Next Button */}
+        {/* NEXT BUTTON */}
         <button
           onClick={nextSlide}
+          className="slider-arrow slider-next"
           aria-label="Next slide"
-          className="absolute right-5 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-blue-600 text-white w-12 h-12 rounded-full text-2xl transition"
         >
           &#10095;
         </button>
 
 
-        {/* Slider Indicators */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex gap-3">
+        {/* SLIDER INDICATORS */}
+        <div className="slider-indicators">
 
           {slides.map((slide, i) => (
 
@@ -298,10 +465,9 @@ function HomeContent() {
               key={i}
               onClick={() => setIndex(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`h-3 rounded-full transition-all duration-300 ${
-                index === i
-                  ? "bg-blue-500 w-10"
-                  : "bg-white/60 w-3"
+              aria-current={index === i ? "true" : undefined}
+              className={`slider-dot ${
+                index === i ? "active-dot" : ""
               }`}
             />
 
@@ -309,17 +475,25 @@ function HomeContent() {
 
         </div>
 
+      </section>
+
+
+      {/* WEBSITE SECTIONS */}
+      <div id="about">
+        <About />
       </div>
 
+      <div id="service">
+        <Services />
+      </div>
 
-      {/* Website Sections */}
-      <About />
+      <div id="project">
+        <Projects />
+      </div>
 
-      <Services />
-
-      <Projects />
-
-      <Contact />
+      <div id="contact">
+        <Contact />
+      </div>
 
       <Footer />
 
@@ -328,39 +502,74 @@ function HomeContent() {
 }
 
 
-// Main App
+// MAIN APP
 function App() {
 
   return (
 
-    <BrowserRouter>
+    <HelmetProvider>
 
-      <Routes>
+      <BrowserRouter>
 
-        <Route
-          path="/"
-          element={<HomeContent />}
-        />
+        <RouteSEO />
 
-        <Route
-          path="/internship"
-          element={<InternshipPage />}
-        />
+        <Routes>
 
-        <Route
-          path="/form"
-          element={<FormPage />}
-        />
+          <Route
+            path="/"
+            element={<HomeContent />}
+          />
 
-        <Route
-          path="/quote"
-          element={<GetQuote />}
-        />
+          <Route
+            path="/internship"
+            element={
+              <>
+                <SEO path="/internship" />
+                <InternshipPage />
+              </>
+            }
+          />
 
-      </Routes>
+          <Route
+            path="/form"
+            element={
+              <>
+                <SEO path="/form" />
+                <FormPage />
+              </>
+            }
+          />
 
-    </BrowserRouter>
+          <Route
+            path="/quote"
+            element={
+              <>
+                <SEO path="/quote" />
+                <GetQuote />
+              </>
+            }
+          />
 
+        </Routes>
+
+      </BrowserRouter>
+
+    </HelmetProvider>
+
+  );
+}
+
+
+// Update SEO when URL changes
+function RouteSEO() {
+  const location = useLocation();
+
+  const path = location.pathname;
+
+  const seo = seoData[path] || seoData["/"];
+
+  return (
+    <SEO path={path} />
   );
 }
 
