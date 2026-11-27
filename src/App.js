@@ -75,12 +75,10 @@ const seoData = {
 // ==========================================
 
 function SEO({ path }) {
-
   const pageSEO = seoData[path] || seoData["/"];
 
   return (
     <Helmet>
-
       <title>{pageSEO.title}</title>
 
       <meta
@@ -152,7 +150,6 @@ function SEO({ path }) {
         name="twitter:image"
         content="https://luminaintern.in/image/logol.png"
       />
-
     </Helmet>
   );
 }
@@ -163,7 +160,6 @@ function SEO({ path }) {
 // ==========================================
 
 const slides = [
-
   {
     subtitle: "WE SPECIALISE IN",
     title: "Website Development Services",
@@ -208,7 +204,6 @@ const slides = [
     button: "GET A QUOTE",
     link: "/quote",
   },
-
 ];
 
 
@@ -217,66 +212,52 @@ const slides = [
 // ==========================================
 
 function HomeContent() {
-
   const [index, setIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
   // AUTOMATIC SLIDER
 
   useEffect(() => {
-
     const interval = setInterval(() => {
-
       setIndex((prev) => (prev + 1) % slides.length);
-
     }, 5000);
 
     return () => clearInterval(interval);
-
   }, []);
-
 
   // SLIDER CONTROLS
 
   const nextSlide = () => {
-
     setIndex((prev) => (prev + 1) % slides.length);
-
   };
 
   const prevSlide = () => {
-
     setIndex((prev) => (prev - 1 + slides.length) % slides.length);
-
   };
-
 
   // CLOSE MOBILE MENU
 
   const closeMenu = () => {
-
     setMenuOpen(false);
-
   };
-
 
   const currentSlide = slides[index];
 
-
   return (
-
     <div className="website">
 
       {/* TOP HEADER */}
 
-      <div className="top-header" id="home">
+      <div className="top-header">
 
-        <Link to="/#home" className="top-brand">
-
+        <Link
+          to="/#home"
+          className="top-brand"
+          onClick={closeMenu}
+        >
           <FaMapMarkerAlt className="location-icon" />
 
           <span>LuminaIntern Pvt Ltd</span>
-
         </Link>
 
         <div className="top-contact">
@@ -333,11 +314,9 @@ function HomeContent() {
           aria-expanded={menuOpen}
           aria-controls="main-navigation"
         >
-
           <span></span>
           <span></span>
           <span></span>
-
         </button>
 
 
@@ -385,11 +364,9 @@ function HomeContent() {
           </li>
 
           <li className="mobile-quote">
-
             <Link to="/quote" onClick={closeMenu}>
               Get a Quote Now
             </Link>
-
           </li>
 
         </ul>
@@ -411,6 +388,7 @@ function HomeContent() {
       {/* HERO SLIDER */}
 
       <section
+        id="home"
         className="hero-section"
         aria-label="LuminaIntern services and opportunities"
       >
@@ -459,21 +437,15 @@ function HomeContent() {
                   <u>{currentSlide.subtitle}</u>
                 </p>
 
-
                 {index === 0 ? (
-
                   <h1 className="hero-title">
                     {currentSlide.title}
                   </h1>
-
                 ) : (
-
                   <h2 className="hero-title">
                     {currentSlide.title}
                   </h2>
-
                 )}
-
 
                 <p className="hero-description">
                   {currentSlide.desc}
@@ -482,25 +454,12 @@ function HomeContent() {
 
                 {/* DYNAMIC BUTTON */}
 
-                {currentSlide.link.includes("#") ? (
-
-                  <Link
-                    to={currentSlide.link}
-                    className="hero-button"
-                  >
-                    {currentSlide.button}
-                  </Link>
-
-                ) : (
-
-                  <Link
-                    to={currentSlide.link}
-                    className="hero-button"
-                  >
-                    {currentSlide.button}
-                  </Link>
-
-                )}
+                <Link
+                  to={currentSlide.link}
+                  className="hero-button"
+                >
+                  {currentSlide.button}
+                </Link>
 
               </motion.div>
 
@@ -540,7 +499,6 @@ function HomeContent() {
         <div className="slider-indicators">
 
           {slides.map((_, i) => (
-
             <button
               type="button"
               key={i}
@@ -551,7 +509,6 @@ function HomeContent() {
                 index === i ? "active-dot" : ""
               }`}
             />
-
           ))}
 
         </div>
@@ -592,9 +549,7 @@ function HomeContent() {
       <Footer />
 
     </div>
-
   );
-
 }
 
 
@@ -603,60 +558,85 @@ function HomeContent() {
 // ==========================================
 
 function RouteSEO() {
-
   const location = useLocation();
 
   return <SEO path={location.pathname} />;
-
 }
 
 
 // ==========================================
-// SCROLL TO SECTION
+// SCROLL TO SECTION - FIXED
 // ==========================================
 
 function ScrollToSection() {
-
   const location = useLocation();
 
   useEffect(() => {
+    let timer;
 
-    if (location.pathname === "/" && location.hash) {
+    // HOME PAGE NAVIGATION
 
-      const sectionId = location.hash.substring(1);
+    if (location.pathname === "/") {
 
-      const timer = setTimeout(() => {
+      // HOME BUTTON: ALWAYS GO TO TOP
 
-        const section = document.getElementById(sectionId);
-
-        if (section) {
-
-          section.scrollIntoView({
+      if (location.hash === "#home") {
+        timer = setTimeout(() => {
+          window.scrollTo({
+            top: 0,
+            left: 0,
             behavior: "smooth",
-            block: "start",
           });
+        }, 300);
+      }
 
-        }
+      // OTHER SECTION NAVIGATION
 
-      }, 150);
+      else if (location.hash) {
+        const sectionId = location.hash.substring(1);
 
-      return () => clearTimeout(timer);
+        timer = setTimeout(() => {
+          const section = document.getElementById(sectionId);
 
+          if (section) {
+            section.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        }, 300);
+      }
+
+      // HOME PAGE WITHOUT HASH
+
+      else {
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: "smooth",
+        });
+      }
     }
 
-    if (!location.hash) {
+    // OTHER PAGES: START FROM TOP
 
+    else {
       window.scrollTo({
         top: 0,
+        left: 0,
         behavior: "smooth",
       });
-
     }
+
+    return () => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    };
 
   }, [location.pathname, location.hash]);
 
   return null;
-
 }
 
 
@@ -665,9 +645,7 @@ function ScrollToSection() {
 // ==========================================
 
 function App() {
-
   return (
-
     <HelmetProvider>
 
       <BrowserRouter>
@@ -703,9 +681,7 @@ function App() {
       </BrowserRouter>
 
     </HelmetProvider>
-
   );
-
 }
 
 export default App;
