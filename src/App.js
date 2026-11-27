@@ -31,7 +31,10 @@ import Footer from "./Footer";
 import "./App.css";
 
 
-// Website SEO Configuration
+// ==========================================
+// WEBSITE SEO CONFIGURATION
+// ==========================================
+
 const seoData = {
   "/": {
     title:
@@ -67,7 +70,10 @@ const seoData = {
 };
 
 
-// SEO Component
+// ==========================================
+// SEO COMPONENT
+// ==========================================
+
 function SEO({ path }) {
   const seo = seoData[path] || seoData["/"];
 
@@ -121,6 +127,11 @@ function SEO({ path }) {
       />
 
       <meta
+        property="og:image:alt"
+        content="LuminaIntern Official Logo"
+      />
+
+      <meta
         name="twitter:card"
         content="summary_large_image"
       />
@@ -144,7 +155,10 @@ function SEO({ path }) {
 }
 
 
-// Hero Slider Data
+// ==========================================
+// HERO SLIDER DATA
+// ==========================================
+
 const slides = [
   {
     subtitle: "WE SPECIALISE IN",
@@ -154,6 +168,7 @@ const slides = [
     button: "VIEW SERVICES",
     link: "#service",
   },
+
   {
     subtitle: "WE BUILD SMART SOLUTIONS",
     title: "Custom Software Development",
@@ -162,6 +177,7 @@ const slides = [
     button: "EXPLORE SOLUTIONS",
     link: "#service",
   },
+
   {
     subtitle: "INNOVATION AT YOUR FINGERTIPS",
     title: "Mobile App Development",
@@ -170,6 +186,7 @@ const slides = [
     button: "EXPLORE APPS",
     link: "#service",
   },
+
   {
     subtitle: "LEARN. BUILD. SUCCEED.",
     title: "Launch Your Career With Us",
@@ -178,6 +195,7 @@ const slides = [
     button: "APPLY FOR INTERNSHIP",
     link: "/internship",
   },
+
   {
     subtitle: "YOUR TECHNOLOGY PARTNER",
     title: "Complete IT Solutions for Businesses",
@@ -189,12 +207,16 @@ const slides = [
 ];
 
 
+// ==========================================
 // HOME PAGE
+// ==========================================
+
 function HomeContent() {
   const [index, setIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Automatic Slider
+  // AUTOMATIC SLIDER
+
   useEffect(() => {
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % slides.length);
@@ -203,7 +225,8 @@ function HomeContent() {
     return () => clearInterval(interval);
   }, []);
 
-  // Slider Controls
+  // SLIDER CONTROLS
+
   const nextSlide = () => {
     setIndex((prev) => (prev + 1) % slides.length);
   };
@@ -211,6 +234,8 @@ function HomeContent() {
   const prevSlide = () => {
     setIndex((prev) => (prev - 1 + slides.length) % slides.length);
   };
+
+  // CLOSE MOBILE MENU
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -221,14 +246,16 @@ function HomeContent() {
   return (
     <div className="website">
 
-      <SEO path="/" />
-
       {/* TOP HEADER */}
+
       <div className="top-header" id="home">
 
         <a href="#home" className="top-brand">
+
           <FaMapMarkerAlt className="location-icon" />
+
           <span>LuminaIntern Pvt Ltd</span>
+
         </a>
 
         <div className="top-contact">
@@ -245,12 +272,15 @@ function HomeContent() {
 
 
       {/* NAVBAR */}
+
       <nav className="main-navbar">
 
         {/* LOGO */}
+
         <div className="navbar-logo">
 
           <a href="#home" onClick={closeMenu}>
+
             <img
               src="/image/logol.png"
               alt="LuminaIntern Pvt. Ltd. Official Logo"
@@ -258,6 +288,7 @@ function HomeContent() {
               width="150"
               height="60"
             />
+
           </a>
 
           <a
@@ -272,20 +303,25 @@ function HomeContent() {
 
 
         {/* MOBILE MENU BUTTON */}
+
         <button
+          type="button"
           className={`menu-toggle ${menuOpen ? "active" : ""}`}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
           aria-controls="main-navigation"
         >
+
           <span></span>
           <span></span>
           <span></span>
+
         </button>
 
 
         {/* NAVIGATION LINKS */}
+
         <ul
           id="main-navigation"
           className={`nav-links ${menuOpen ? "show-menu" : ""}`}
@@ -328,15 +364,18 @@ function HomeContent() {
           </li>
 
           <li className="mobile-quote">
+
             <Link to="/quote" onClick={closeMenu}>
               Get a Quote Now
             </Link>
+
           </li>
 
         </ul>
 
 
         {/* DESKTOP QUOTE BUTTON */}
+
         <Link to="/quote" className="quote-button">
           Get a Quote Now
         </Link>
@@ -345,12 +384,14 @@ function HomeContent() {
 
 
       {/* HERO SLIDER */}
+
       <section
         className="hero-section"
         aria-label="LuminaIntern services and opportunities"
       >
 
         {/* BACKGROUND IMAGE */}
+
         <AnimatePresence mode="wait">
 
           <motion.div
@@ -369,10 +410,12 @@ function HomeContent() {
 
 
         {/* DARK OVERLAY */}
+
         <div className="hero-overlay"></div>
 
 
         {/* HERO CONTENT */}
+
         <div className="hero-content">
 
           <div className="hero-text">
@@ -391,15 +434,21 @@ function HomeContent() {
                   <u>{currentSlide.subtitle}</u>
                 </p>
 
+
                 {index === 0 ? (
+
                   <h1 className="hero-title">
                     {currentSlide.title}
                   </h1>
+
                 ) : (
+
                   <h2 className="hero-title">
                     {currentSlide.title}
                   </h2>
+
                 )}
+
 
                 <p className="hero-description">
                   {currentSlide.desc}
@@ -407,6 +456,7 @@ function HomeContent() {
 
 
                 {/* DYNAMIC BUTTON */}
+
                 {currentSlide.link.startsWith("#") ? (
 
                   <a
@@ -437,7 +487,9 @@ function HomeContent() {
 
 
         {/* PREVIOUS BUTTON */}
+
         <button
+          type="button"
           onClick={prevSlide}
           className="slider-arrow slider-prev"
           aria-label="Previous slide"
@@ -447,7 +499,9 @@ function HomeContent() {
 
 
         {/* NEXT BUTTON */}
+
         <button
+          type="button"
           onClick={nextSlide}
           className="slider-arrow slider-next"
           aria-label="Next slide"
@@ -457,11 +511,13 @@ function HomeContent() {
 
 
         {/* SLIDER INDICATORS */}
+
         <div className="slider-indicators">
 
-          {slides.map((slide, i) => (
+          {slides.map((_, i) => (
 
             <button
+              type="button"
               key={i}
               onClick={() => setIndex(i)}
               aria-label={`Go to slide ${i + 1}`}
@@ -478,22 +534,35 @@ function HomeContent() {
       </section>
 
 
-      {/* WEBSITE SECTIONS */}
+      {/* ABOUT SECTION */}
+
       <div id="about">
         <About />
       </div>
+
+
+      {/* SERVICES SECTION */}
 
       <div id="service">
         <Services />
       </div>
 
+
+      {/* PROJECTS SECTION */}
+
       <div id="project">
         <Projects />
       </div>
 
+
+      {/* CONTACT SECTION */}
+
       <div id="contact">
         <Contact />
       </div>
+
+
+      {/* FOOTER */}
 
       <Footer />
 
@@ -502,14 +571,29 @@ function HomeContent() {
 }
 
 
-// MAIN APP
-function App() {
+// ==========================================
+// ROUTE SEO
+// ==========================================
 
+function RouteSEO() {
+  const location = useLocation();
+
+  return <SEO path={location.pathname} />;
+}
+
+
+// ==========================================
+// MAIN APP
+// ==========================================
+
+function App() {
   return (
 
     <HelmetProvider>
 
       <BrowserRouter>
+
+        {/* SEO UPDATES AUTOMATICALLY ON ROUTE CHANGE */}
 
         <RouteSEO />
 
@@ -522,32 +606,17 @@ function App() {
 
           <Route
             path="/internship"
-            element={
-              <>
-                <SEO path="/internship" />
-                <InternshipPage />
-              </>
-            }
+            element={<InternshipPage />}
           />
 
           <Route
             path="/form"
-            element={
-              <>
-                <SEO path="/form" />
-                <FormPage />
-              </>
-            }
+            element={<FormPage />}
           />
 
           <Route
             path="/quote"
-            element={
-              <>
-                <SEO path="/quote" />
-                <GetQuote />
-              </>
-            }
+            element={<GetQuote />}
           />
 
         </Routes>
@@ -556,20 +625,6 @@ function App() {
 
     </HelmetProvider>
 
-  );
-}
-
-
-// Update SEO when URL changes
-function RouteSEO() {
-  const location = useLocation();
-
-  const path = location.pathname;
-
-  const seo = seoData[path] || seoData["/"];
-
-  return (
-    <SEO path={path} />
   );
 }
 
