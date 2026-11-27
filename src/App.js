@@ -75,20 +75,23 @@ const seoData = {
 // ==========================================
 
 function SEO({ path }) {
-  const seo = seoData[path] || seoData["/"];
+
+  // Renamed seo to pageSEO
+  const pageSEO = seoData[path] || seoData["/"];
 
   return (
     <Helmet>
-      <title>{seo.title}</title>
+
+      <title>{pageSEO.title}</title>
 
       <meta
         name="description"
-        content={seo.description}
+        content={pageSEO.description}
       />
 
       <link
         rel="canonical"
-        href={seo.canonical}
+        href={pageSEO.canonical}
       />
 
       <meta
@@ -108,17 +111,17 @@ function SEO({ path }) {
 
       <meta
         property="og:title"
-        content={seo.title}
+        content={pageSEO.title}
       />
 
       <meta
         property="og:description"
-        content={seo.description}
+        content={pageSEO.description}
       />
 
       <meta
         property="og:url"
-        content={seo.canonical}
+        content={pageSEO.canonical}
       />
 
       <meta
@@ -138,18 +141,19 @@ function SEO({ path }) {
 
       <meta
         name="twitter:title"
-        content={seo.title}
+        content={pageSEO.title}
       />
 
       <meta
         name="twitter:description"
-        content={seo.description}
+        content={pageSEO.description}
       />
 
       <meta
         name="twitter:image"
         content="https://luminaintern.in/image/logol.png"
       />
+
     </Helmet>
   );
 }
@@ -212,18 +216,22 @@ const slides = [
 // ==========================================
 
 function HomeContent() {
+
   const [index, setIndex] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
   // AUTOMATIC SLIDER
 
   useEffect(() => {
+
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % slides.length);
     }, 5000);
 
     return () => clearInterval(interval);
+
   }, []);
+
 
   // SLIDER CONTROLS
 
@@ -235,15 +243,19 @@ function HomeContent() {
     setIndex((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
+
   // CLOSE MOBILE MENU
 
   const closeMenu = () => {
     setMenuOpen(false);
   };
 
+
   const currentSlide = slides[index];
 
+
   return (
+
     <div className="website">
 
       {/* TOP HEADER */}
@@ -567,6 +579,7 @@ function HomeContent() {
       <Footer />
 
     </div>
+
   );
 }
 
@@ -576,9 +589,11 @@ function HomeContent() {
 // ==========================================
 
 function RouteSEO() {
+
   const location = useLocation();
 
   return <SEO path={location.pathname} />;
+
 }
 
 
@@ -587,6 +602,7 @@ function RouteSEO() {
 // ==========================================
 
 function App() {
+
   return (
 
     <HelmetProvider>
@@ -626,6 +642,7 @@ function App() {
     </HelmetProvider>
 
   );
+
 }
 
 export default App;
