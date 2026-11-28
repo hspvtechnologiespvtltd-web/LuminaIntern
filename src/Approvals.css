@@ -1,0 +1,251 @@
+
+.approvals-section {
+  width: 100%;
+  padding: 85px 20px;
+  background: #f7f9fc;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.approvals-container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+.approvals-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.approvals-tag {
+  display: inline-block;
+  color: #2563eb;
+  background: #eaf1ff;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.approvals-heading h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  color: #14213d;
+  margin: 18px 0 12px;
+  font-weight: 800;
+}
+
+.approvals-heading h2 span {
+  color: #2563eb;
+}
+
+.approvals-heading p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: auto;
+}
+
+.approvals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.approval-card {
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  padding: 30px;
+  display: flex;
+  align-items: flex-start;
+  gap: 25px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.approval-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.10);
+}
+
+.approval-logo {
+  flex: 0 0 115px;
+  width: 115px;
+  height: 115px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  border: 1px solid #edf0f5;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.approval-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+}
+
+.iso-text {
+  font-size: 38px;
+  color: #1d4ed8;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.iso-text span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #64748b;
+}
+
+.approval-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.approval-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 7px 11px;
+  border-radius: 30px;
+}
+
+.approval-status.registered {
+  background: #e9f9ef;
+  color: #16803d;
+}
+
+.approval-status.applied {
+  background: #fff5e5;
+  color: #b76a00;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.approval-content h3 {
+  color: #14213d;
+  font-size: 21px;
+  margin: 15px 0 10px;
+  font-weight: 750;
+}
+
+.approval-content p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 13px;
+}
+
+.approval-subtitle {
+  display: block;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.approval-number {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #edf0f5;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.approval-number strong {
+  color: #14213d;
+}
+
+.approvals-note {
+  margin-top: 35px;
+  padding: 17px 22px;
+  border-radius: 12px;
+  background: #edf4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.approvals-note span {
+  color: #2563eb;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.approvals-note p {
+  color: #334155;
+  font-size: 13px;
+  margin: 0;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .approvals-grid {
+    grid-template-columns: 1fr;
+    max-width: 650px;
+    margin: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .approvals-section {
+    padding: 60px 15px;
+  }
+
+  .approvals-heading {
+    margin-bottom: 30px;
+  }
+
+  .approval-card {
+    padding: 22px 18px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .approval-logo {
+    width: 105px;
+    height: 105px;
+    flex-basis: 105px;
+  }
+
+  .approval-content h3 {
+    font-size: 19px;
+  }
+
+  .approval-content p {
+    font-size: 12px;
+  }
+
+  .approvals-note {
+    padding: 15px;
+  }
+
+  .approvals-note p {
+    font-size: 12px;
+  }
+}

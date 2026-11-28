@@ -25,6 +25,7 @@ import GetQuote from "./GetQuote";
 import About from "./About";
 import Services from "./Services";
 import Projects from "./Projects";
+import Approvals from "./Approvals";
 import Contact from "./Contact";
 import Footer from "./Footer";
 
@@ -352,6 +353,12 @@ function HomeContent() {
           </li>
 
           <li>
+            <Link to="/#aproval" onClick={closeMenu}>
+              CERTIFICATIONS
+            </Link>
+          </li>
+
+          <li>
             <Link to="/internship" onClick={closeMenu}>
               APPLY FOR INTERNSHIP
             </Link>
@@ -536,6 +543,11 @@ function HomeContent() {
         <Projects />
       </div>
 
+    {/* Approval SECTION */}
+
+      <div id="aproval">
+        <Approvals />
+      </div>
 
       {/* CONTACT SECTION */}
 

@@ -3,6 +3,10 @@
    GET QUOTE PAGE
 ===================================== */
 
+* {
+  box-sizing: border-box;
+}
+
 .quote-page {
   width: 100%;
   min-height: 100vh;
@@ -10,11 +14,7 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  background: linear-gradient(
-    135deg,
-    #9457ea,
-    #e8a1e0
-  );
+  background: linear-gradient(135deg, #9457ea, #e8a1e0);
   overflow-x: hidden;
 }
 
@@ -26,10 +26,11 @@
 .quote-container {
   width: 100%;
   max-width: 750px;
-  padding: 35px;
+  padding: 0;
   background: #ffffff;
   border-radius: 24px;
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
 }
 
 
@@ -38,32 +39,41 @@
 ===================================== */
 
 .quote-header {
+  width: 100%;
   text-align: center;
-  margin-bottom: 35px;
+  margin: 0;
+  padding: 0;
 }
+
+/* BANNER - NO MARGIN / NO PADDING */
 
 .quote-banner {
   display: block;
   width: 100%;
   height: 220px;
-  object-fit: cover;
   object-position: center;
-  border-radius: 17px;
-  margin-bottom: 28px;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
 }
+
+/* HEADING */
 
 .quote-header h1 {
   color: blue;
   font-size: clamp(30px, 4vw, 43px);
   font-weight: 800;
   line-height: 1.2;
+  margin: 30px 30px 12px;
 }
+
+/* DESCRIPTION */
 
 .quote-header p {
   color: #6b7280;
   font-size: 17px;
-  margin-top: 12px;
   line-height: 1.6;
+  margin: 0 30px 30px;
 }
 
 
@@ -75,6 +85,10 @@
   display: flex;
   flex-direction: column;
   gap: 23px;
+  width: calc(100% - 60px);
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 0 0 40px;
 }
 
 
@@ -139,7 +153,7 @@
 .quote-field select:focus,
 .quote-field textarea:focus {
   border-color: blue;
-  box-shadow: 0 0 0 3px blueviolet;
+  box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.2);
 }
 
 
@@ -158,14 +172,14 @@
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 15px bl;
+  box-shadow: 0 6px 15px rgba(0, 0, 255, 0.2);
   transition: all 0.3s ease;
 }
 
 .quote-submit:hover {
-  background: blue;
+  background: #2929cc;
   transform: translateY(-2px);
-  box-shadow: 0 9px 20px rgba(239, 68, 68, 0.25);
+  box-shadow: 0 9px 20px rgba(0, 0, 255, 0.25);
 }
 
 .quote-submit:active {
@@ -185,7 +199,6 @@
 
   .quote-container {
     max-width: 680px;
-    padding: 30px;
   }
 
   .quote-banner {
@@ -206,30 +219,28 @@
   }
 
   .quote-container {
-    padding: 22px 17px;
     border-radius: 17px;
-  }
-
-  .quote-header {
-    margin-bottom: 27px;
-  }
-
-  .quote-banner {
-    height: 165px;
-    border-radius: 12px;
-    margin-bottom: 22px;
   }
 
   .quote-header h1 {
     font-size: 30px;
+    margin: 24px 18px 10px;
   }
 
   .quote-header p {
     font-size: 14px;
+    margin: 0 18px 24px;
+  }
+
+  .quote-banner {
+    height: 165px;
+    border-radius: 0;
   }
 
   .quote-form {
+    width: calc(100% - 36px);
     gap: 19px;
+    padding-bottom: 28px;
   }
 
   .quote-field label {
@@ -274,20 +285,24 @@
     padding-right: 9px;
   }
 
-  .quote-container {
-    padding: 19px 13px;
-  }
-
   .quote-banner {
     height: 140px;
   }
 
   .quote-header h1 {
     font-size: 26px;
+    margin-left: 14px;
+    margin-right: 14px;
   }
 
   .quote-header p {
     font-size: 13px;
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+
+  .quote-form {
+    width: calc(100% - 28px);
   }
 
   .quote-field input,
